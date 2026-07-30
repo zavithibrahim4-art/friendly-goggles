@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            width: 350px;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Login Page</h1>
+
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" placeholder="Enter username" required />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" placeholder="Enter password" required />
+        </div>
+
+        <button onclick="login()">Login</button>
+
+    </div>
+
+    <script>
+        function login() {
+            // Get form elements
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Send POST request to the server
+            fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            }).then(response => response.json())
+                .catch(error => console.error(error));
+        }
+    </script>
+
+</body>
+</html>
